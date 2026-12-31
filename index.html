@@ -20,9 +20,7 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html, body {
-      height: 100%;
-    }
+    html, body { height: 100%; }
 
     body {
       min-height: 100dvh;
@@ -69,7 +67,6 @@
       z-index: 3;
     }
 
-    /* Full 1 layar HP */
     .receipt {
       flex: 1 1 auto;
       min-height: calc(100dvh - 18px);
@@ -95,37 +92,38 @@
       to   { opacity: 1; transform: translateY(0) scaleY(1); }
     }
 
-    .screen {
-      display: none;
-      flex: 1 1 auto;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .screen.active {
-      display: flex;
-      animation: fadeIn 0.35s ease;
-    }
+    .screen { display: none; flex: 1 1 auto; flex-direction: column; }
+    .screen.active { display: flex; animation: fadeIn 0.35s ease; }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(8px); }
       to   { opacity: 1; transform: translateY(0); }
     }
 
-    .screen-top {
+    /* Rapat ke tengah-atas, tak ada jurang kosong */
+    .intro-stack {
+      margin: auto 0;
       display: flex;
       flex-direction: column;
+      gap: 16px;
     }
 
-    .screen-bottom {
-      margin-top: auto;
-      padding-top: 8px;
+    .receipt-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      border-top: 1.5px dashed rgba(90, 28, 25, 0.3);
+      border-bottom: 1.5px dashed rgba(90, 28, 25, 0.3);
+      padding: 8px 2px;
     }
 
     .script-title {
       font-family: 'Caveat', cursive;
-      font-size: 44px;
-      line-height: 1;
+      font-size: 46px;
+      line-height: 0.98;
       text-align: center;
       color: var(--ink);
     }
@@ -143,14 +141,31 @@
       text-align: center;
       font-size: 13px;
       color: var(--ink-soft);
-      margin-top: 6px;
-      margin-bottom: 18px;
+      margin-top: 4px;
+      margin-bottom: 14px;
     }
 
     .letter-text {
       font-size: 15px;
-      line-height: 1.8;
+      line-height: 1.75;
       white-space: pre-line;
+    }
+
+    .mini-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .mini-chip {
+      border: 1.5px solid rgba(90, 28, 25, 0.25);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink);
+      background: rgba(110, 35, 32, 0.05);
     }
 
     .btn {
@@ -181,9 +196,8 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 14px;
-      margin: 12px 0 8px;
+      margin: 12px 0 18px;
     }
-
     .gift-tile {
       aspect-ratio: 1 / 1.05;
       border: none;
@@ -200,7 +214,6 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
-      transition: transform 0.15s ease;
     }
     .gift-tile small {
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -208,12 +221,12 @@
       font-weight: 500;
       opacity: 0.85;
     }
-    .gift-tile:hover { transform: translateY(-2px); }
 
     .wrapped-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
+      margin-bottom: 18px;
     }
     .stat-card {
       border: 2px solid var(--tile);
@@ -225,140 +238,31 @@
       justify-content: space-between;
       background: rgba(110, 35, 32, 0.06);
     }
-    .stat-label {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-    }
-    .stat-val {
-      font-size: 15px;
-      font-weight: 600;
-    }
+    .stat-label { font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-soft); }
+    .stat-val { font-size: 15px; font-weight: 600; }
 
-    .photo-frame {
-      background: var(--tile);
-      padding: 12px;
-      border-radius: 16px;
-      margin-bottom: 12px;
-    }
-    .photo-stage {
-      position: relative;
-      aspect-ratio: 4 / 5;
-      max-height: 48dvh;
-      width: 100%;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #2b0b0d;
-    }
-    .photo-stage img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .nav-arrow {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(252, 227, 207, 0.9);
-      color: var(--ink);
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .photo-frame { background: var(--tile); padding: 12px; border-radius: 16px; margin-bottom: 12px; }
+    .photo-stage { position: relative; aspect-ratio: 4 / 5; max-height: 48dvh; width: 100%; border-radius: 12px; overflow: hidden; background: #2b0b0d; }
+    .photo-stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .nav-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 50%; border: none; background: rgba(252, 227, 207, 0.9); color: var(--ink); font-weight: 700; cursor: pointer; }
     .nav-arrow.prev { left: 10px; }
     .nav-arrow.next { right: 10px; }
-    .photo-caption {
-      color: var(--paper);
-      font-size: 13px;
-      text-align: center;
-      margin-top: 10px;
-      min-height: 36px;
-    }
-    .dots {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      margin-bottom: 6px;
-    }
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: rgba(90, 28, 25, 0.25);
-    }
+    .photo-caption { color: var(--paper); font-size: 13px; text-align: center; margin-top: 10px; min-height: 36px; }
+    .dots { display: flex; justify-content: center; gap: 6px; margin-bottom: 14px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(90, 28, 25, 0.25); }
     .dot.active { background: var(--tile); transform: scale(1.2); }
 
-    .bucket-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .bucket-item {
-      background: var(--tile);
-      color: var(--paper);
-      padding: 13px 15px;
-      border-radius: 12px;
-      font-size: 13.5px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
+    .bucket-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+    .bucket-item { background: var(--tile); color: var(--paper); padding: 13px 15px; border-radius: 12px; font-size: 13.5px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 
-    .player {
-      background: var(--tile);
-      color: var(--paper);
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .play-btn {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      border: none;
-      background: var(--paper);
-      color: var(--tile);
-      font-size: 18px;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
+    .player { background: var(--tile); color: var(--paper); border-radius: 16px; padding: 14px; display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .play-btn { width: 46px; height: 46px; border-radius: 50%; border: none; background: var(--paper); color: var(--tile); font-size: 18px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
     .song-title { font-size: 14px; font-weight: 700; }
     .song-artist { font-size: 12px; opacity: 0.85; }
-    .progress-wrap {
-      margin-top: 8px;
-      height: 5px;
-      background: rgba(252,227,207,0.25);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      background: var(--paper);
-    }
+    .progress-wrap { margin-top: 8px; height: 5px; background: rgba(252,227,207,0.25); border-radius: 999px; overflow: hidden; }
+    .progress-bar { height: 100%; width: 0%; background: var(--paper); }
 
-    .badge-star {
-      display: grid;
-      place-items: center;
-      width: 34px;
-      height: 34px;
-      margin: 14px auto 0;
-      border-radius: 50%;
-      background: var(--tile);
-      color: var(--paper);
-      font-size: 14px;
-    }
+    .badge-star { display: grid; place-items: center; width: 34px; height: 34px; margin: 4px auto 0; border-radius: 50%; background: var(--tile); color: var(--paper); font-size: 14px; }
   </style>
 </head>
 <body>
@@ -369,94 +273,83 @@
 
     <section class="receipt">
       <div class="screen active" id="screen-intro">
-        <div class="screen-top">
+        <div class="intro-stack">
           <div class="script-title">Happy New Year,<br>My Love!</div>
-          <p class="subtitle">Catatan kecil buat kamu</p>
+          <p class="subtitle" style="margin-bottom:0;">Catatan kecil buat kamu</p>
+
+          <div class="receipt-meta">
+            <span>NO. 2027</span>
+            <span>FOR YOU ONLY</span>
+          </div>
+
           <p class="letter-text" id="intro-letter"></p>
-        </div>
-        <div class="screen-bottom">
+
+          <div class="mini-strip">
+            <div class="mini-chip">Foto Kita</div>
+            <div class="mini-chip">Harapan</div>
+            <div class="mini-chip">1 Lagu</div>
+          </div>
+
           <button class="btn" onclick="go('gifts')">Buka Kejutan 2027</button>
           <div class="badge-star">★</div>
         </div>
       </div>
 
       <div class="screen" id="screen-gifts">
-        <div class="screen-top">
-          <div class="serif-title">GIFTS</div>
-          <p class="subtitle">pilih salah satu kotaknya</p>
-          <div class="gift-grid">
-            <button class="gift-tile" onclick="go('wrapped')">2<small>Wrapped</small></button>
-            <button class="gift-tile" onclick="go('highlights')">0<small>Foto Kita</small></button>
-            <button class="gift-tile" onclick="go('bucket')">2<small>Harapan</small></button>
-            <button class="gift-tile" onclick="go('letter')">7<small>Surat & Lagu</small></button>
-          </div>
+        <div class="serif-title">GIFTS</div>
+        <p class="subtitle">pilih salah satu kotaknya</p>
+        <div class="gift-grid">
+          <button class="gift-tile" onclick="go('wrapped')">2<small>Wrapped</small></button>
+          <button class="gift-tile" onclick="go('highlights')">0<small>Foto Kita</small></button>
+          <button class="gift-tile" onclick="go('bucket')">2<small>Harapan</small></button>
+          <button class="gift-tile" onclick="go('letter')">7<small>Surat & Lagu</small></button>
         </div>
-        <div class="screen-bottom">
-          <button class="btn btn-ghost" onclick="go('intro')">Kembali ke Awal</button>
-        </div>
+        <button class="btn btn-ghost" onclick="go('intro')">Kembali ke Awal</button>
       </div>
 
       <div class="screen" id="screen-wrapped">
-        <div class="screen-top">
-          <div class="script-title">Wrapped</div>
-          <p class="subtitle">ringkasan kecil kita</p>
-          <div class="wrapped-grid" id="wrapped-grid"></div>
-        </div>
-        <div class="screen-bottom">
-          <button class="btn" onclick="go('gifts')">Kembali ke Gifts</button>
-        </div>
+        <div class="script-title">Wrapped</div>
+        <p class="subtitle">ringkasan kecil kita</p>
+        <div class="wrapped-grid" id="wrapped-grid"></div>
+        <button class="btn" onclick="go('gifts')">Kembali ke Gifts</button>
       </div>
 
       <div class="screen" id="screen-highlights">
-        <div class="screen-top">
-          <div class="script-title">Highlights</div>
-          <p class="subtitle">foto favorit kita</p>
-          <div class="photo-frame">
-            <div class="photo-stage">
-              <img id="photo-img" src="" alt="Foto kenangan" />
-              <button class="nav-arrow prev" onclick="changePhoto(-1)">‹</button>
-              <button class="nav-arrow next" onclick="changePhoto(1)">›</button>
-            </div>
-            <div class="photo-caption" id="photo-caption"></div>
+        <div class="script-title">Highlights</div>
+        <p class="subtitle">foto favorit kita</p>
+        <div class="photo-frame">
+          <div class="photo-stage">
+            <img id="photo-img" src="" alt="Foto kenangan" />
+            <button class="nav-arrow prev" onclick="changePhoto(-1)">‹</button>
+            <button class="nav-arrow next" onclick="changePhoto(1)">›</button>
           </div>
-          <div class="dots" id="dots"></div>
+          <div class="photo-caption" id="photo-caption"></div>
         </div>
-        <div class="screen-bottom">
-          <button class="btn" onclick="go('gifts')">Kembali ke Gifts</button>
-        </div>
+        <div class="dots" id="dots"></div>
+        <button class="btn" onclick="go('gifts')">Kembali ke Gifts</button>
       </div>
 
       <div class="screen" id="screen-bucket">
-        <div class="screen-top">
-          <div class="script-title">Harapan Kita</div>
-          <p class="subtitle">hal-hal yang pengen kita wujudkan</p>
-          <div class="bucket-list" id="bucket-list"></div>
-        </div>
-        <div class="screen-bottom">
-          <button class="btn" onclick="go('gifts')">Kembali ke Gifts</button>
-        </div>
+        <div class="script-title">Harapan Kita</div>
+        <p class="subtitle">hal-hal yang pengen kita wujudkan</p>
+        <div class="bucket-list" id="bucket-list"></div>
+        <button class="btn" onclick="go('gifts')">Kembali ke Gifts</button>
       </div>
 
       <div class="screen" id="screen-letter">
-        <div class="screen-top">
-          <div class="script-title">Buat Kamu</div>
-          <p class="subtitle">putar lagunya sambil baca ya</p>
-          <div class="player">
-            <button class="play-btn" id="play-btn" onclick="toggleAudio()">▶</button>
-            <div style="flex:1; min-width:0;">
-              <div class="song-title" id="song-title"></div>
-              <div class="song-artist" id="song-artist"></div>
-              <div class="progress-wrap">
-                <div class="progress-bar" id="progress-bar"></div>
-              </div>
-            </div>
+        <div class="script-title">Buat Kamu</div>
+        <p class="subtitle">putar lagunya sambil baca ya</p>
+        <div class="player">
+          <button class="play-btn" id="play-btn" onclick="toggleAudio()">▶</button>
+          <div style="flex:1; min-width:0;">
+            <div class="song-title" id="song-title"></div>
+            <div class="song-artist" id="song-artist"></div>
+            <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
           </div>
-          <audio id="audio" src="song.mp3" preload="metadata"></audio>
-          <p class="letter-text" id="final-letter"></p>
         </div>
-        <div class="screen-bottom">
-          <button class="btn" onclick="go('gifts')">Kembali ke Gifts</button>
-        </div>
+        <audio id="audio" src="song.mp3" preload="metadata"></audio>
+        <p class="letter-text" id="final-letter"></p>
+        <button class="btn" style="margin-top:18px;" onclick="go('gifts')">Kembali ke Gifts</button>
       </div>
     </section>
   </main>
@@ -474,7 +367,7 @@
       photos: [
         { src: "photo1.heic", caption: "Foto pertama favoritku bareng kamu." },
         { src: "photo2.heic", caption: "Hari yang sederhana tapi berkesan banget." },
-        { src: "photos/photo3.jpg", caption: "Semoga makin banyak foto kayak gini." }
+        { src: "photo3.jpg", caption: "Semoga makin banyak foto kayak gini." }
       ],
       wishes: [
         "Selalu sehat dan dikabulin pelan-pelan mimpinya",
@@ -494,20 +387,12 @@
 
     const wrappedGrid = document.getElementById("wrapped-grid");
     CONFIG.wrapped.forEach(item => {
-      wrappedGrid.innerHTML += `
-        <div class="stat-card">
-          <div class="stat-label">${item.label}</div>
-          <div class="stat-val">${item.value}</div>
-        </div>`;
+      wrappedGrid.innerHTML += `<div class="stat-card"><div class="stat-label">${item.label}</div><div class="stat-val">${item.value}</div></div>`;
     });
 
     const bucketList = document.getElementById("bucket-list");
     CONFIG.wishes.forEach(wish => {
-      bucketList.innerHTML += `
-        <div class="bucket-item">
-          <span>${wish}</span>
-          <span>♡</span>
-        </div>`;
+      bucketList.innerHTML += `<div class="bucket-item"><span>${wish}</span><span>♡</span></div>`;
     });
 
     let photoIdx = 0;
@@ -519,9 +404,7 @@
       const p = CONFIG.photos[photoIdx];
       photoImg.src = p.src;
       photoCaption.textContent = p.caption;
-      dotsEl.innerHTML = CONFIG.photos
-        .map((_, i) => `<span class="dot ${i === photoIdx ? "active" : ""}"></span>`)
-        .join("");
+      dotsEl.innerHTML = CONFIG.photos.map((_, i) => `<span class="dot ${i === photoIdx ? "active" : ""}"></span>`).join("");
     }
     function changePhoto(dir) {
       photoIdx = (photoIdx + dir + CONFIG.photos.length) % CONFIG.photos.length;
@@ -540,23 +423,13 @@
     const progressBar = document.getElementById("progress-bar");
 
     function toggleAudio() {
-      if (audio.paused) {
-        audio.play();
-        playBtn.textContent = "❚❚";
-      } else {
-        audio.pause();
-        playBtn.textContent = "▶";
-      }
+      if (audio.paused) { audio.play(); playBtn.textContent = "❚❚"; }
+      else { audio.pause(); playBtn.textContent = "▶"; }
     }
     audio.addEventListener("timeupdate", () => {
-      if (audio.duration) {
-        progressBar.style.width = (audio.currentTime / audio.duration) * 100 + "%";
-      }
+      if (audio.duration) progressBar.style.width = (audio.currentTime / audio.duration) * 100 + "%";
     });
-    audio.addEventListener("ended", () => {
-      playBtn.textContent = "▶";
-      progressBar.style.width = "0%";
-    });
+    audio.addEventListener("ended", () => { playBtn.textContent = "▶"; progressBar.style.width = "0%"; });
   </script>
 </body>
 </html>
