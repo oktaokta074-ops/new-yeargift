@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year, My Love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-maroon: #4a1114;
+      --bg-maroon-dark: #2f090b;
+      --paper: #fce3cf;
+      --ink: #5a1c19;
+      --ink-soft: #8d4a42;
+      --tile: #6e2320;
+      --tile-shadow: #42110f;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #6b1a1e 0%, var(--bg-maroon) 55%, var(--bg-maroon-dark) 100%);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 24px 14px 64px;
+      overflow-x: hidden;
+    }
+
+    /* Efek bokeh tipis seperti di video */
+    .bokeh {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(252,227,207,0.08) 0 18px, transparent 19px),
+        radial-gradient(circle at 85% 35%, rgba(252,227,207,0.06) 0 28px, transparent 29px),
+        radial-gradient(circle at 30% 80%, rgba(252,227,207,0.07) 0 22px, transparent 23px),
+        radial-gradient(circle at 78% 75%, rgba(252,227,207,0.05) 0 34px, transparent 35px);
+      z-index: 0;
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    /* Slot printer di atas */
+    .slot {
+      height: 18px;
+      background: #240709;
+      border: 3px solid rgba(252, 227, 207, 0.22);
+      border-radius: 999px;
+      margin: 0 6px -8px;
+      box-shadow: inset 0 4px 10px rgba(0,0,0,0.65);
+      position: relative;
+      z-index: 3;
+    }
+
+    /* Kertas bergerigi */
+    .receipt {
+      background: var(--paper);
+      padding: 34px 24px 30px;
+      position: relative;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+      transform-origin: top center;
+      animation: printOut 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+      --tooth: 10px;
+      -webkit-mask:
+        linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,
+        conic-gradient(from 135deg at 50% 100%, #0000 90deg, #000 0) bottom / calc(var(--tooth) * 2) var(--tooth) repeat-x;
+      mask:
+        linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,
+        conic-gradient(from 135deg at 50% 100%, #0000 90deg, #000 0) bottom / calc(var(--tooth) * 2) var(--tooth) repeat-x;
+    }
+
+    @keyframes printOut {
+      from { opacity: 0; transform: translateY(-28px) scaleY(0.92); }
+      to   { opacity: 1; transform: translateY(0) scaleY(1); }
+    }
+
+    .screen { display: none; }
+    .screen.active { display: block; animation: fadeIn 0.35s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .script-title {
+      font-family: 'Caveat', cursive;
+      font-size: 42px;
+      line-height: 1;
+      text-align: center;
+      color: var(--ink);
+    }
+
+    .serif-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 34px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 1px;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 13px;
+      color: var(--ink-soft);
+      margin-top: 6px;
+      margin-bottom: 20px;
+    }
+
+    .letter-text {
+      font-size: 14.5px;
+      line-height: 1.75;
+      white-space: pre-line;
+      margin-bottom: 22px;
+    }
+
+    /* Tombol utama */
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 18px;
+      background: var(--tile);
+      color: var(--paper);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 5px 0 var(--tile-shadow);
+      transition: transform 0.12s ease;
+    }
+    .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--tile-shadow); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid rgba(90, 28, 25, 0.25);
+      box-shadow: none;
+      margin-top: 10px;
+    }
+
+    /* Grid GIFTS 2027 */
+    .gift-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 18px 0 22px;
+    }
+
+    .gift-tile {
+      aspect-ratio: 1 / 1;
+      border: none;
+      border-radius: 18px;
+      background: var(--tile);
+      color: var(--paper);
+      font-family: 'Playfair Display', serif;
+      font-size: 46px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 7px 0 var(--tile-shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.15s ease;
+    }
+    .gift-tile small {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.85;
+    }
+    .gift-tile:hover { transform: translateY(-2px); }
+
+    /* Wrapped cards */
+    .wrapped-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .stat-card {
+      border: 2px solid var(--tile);
+      border-radius: 14px;
+      padding: 12px;
+      background: rgba(110, 35, 32, 0.06);
+    }
+    .stat-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+    }
+    .stat-val {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* Highlights photo carousel */
+    .photo-frame {
+      background: var(--tile);
+      padding: 12px;
+      border-radius: 16px;
+      margin-bottom: 14px;
+    }
+    .photo-stage {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #2b0b0d;
+    }
+    .photo-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(252, 227, 207, 0.9);
+      color: var(--ink);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-arrow.prev { left: 10px; }
+    .nav-arrow.next { right: 10px; }
+    .photo-caption {
+      color: var(--paper);
+      font-size: 13px;
+      text-align: center;
+      margin-top: 10px;
+      min-height: 36px;
+    }
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(90, 28, 25, 0.25);
+    }
+    .dot.active { background: var(--tile); transform: scale(1.2); }
+
+    /* Bucket list */
+    .bucket-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 18px;
+    }
+    .bucket-item {
+      background: var(--tile);
+      color: var(--paper);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Music player */
+    .player {
+      background: var(--tile);
+      color: var(--paper);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .play-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: none;
+      background: var(--paper);
+      color: var(--tile);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .song-title { font-size: 14px; font-weight: 700; }
+    .song-artist { font-size: 12px; opacity: 0.85; }
+    .progress-wrap {
+      margin-top: 8px;
+      height: 5px;
+      background: rgba(252,227,207,0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--paper);
+    }
+
+    .badge-star {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      margin: 18px auto 0;
+      border-radius: 50%;
+      background: var(--tile);
+      color: var(--paper);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="bokeh"></div>
+
+  <main class="app">
+    <div class="slot"></div>
+
+    <section class="receipt">
+      <!-- 1. PEMBUKA -->
+      <div class="screen active" id="screen-intro">
+        <div class="script-title">Happy New Year,<br>My Love!</div>
+        <p class="subtitle">Catatan kecil buat kamu</p>
+        <p class="letter-text" id="intro-letter"></p>
+        <button class="btn" onclick="go('gifts')">Buka Kejutan 2027</button>
+        <div class="badge-star">★</div>
+      </div>
+
+      <!-- 2. MENU GIFTS (4 KOTAK) -->
+      <div class="screen" id="screen-gifts">
+        <div class="serif-title">GIFTS</div>
+        <p class="subtitle">pilih salah satu kotaknya</p>
+        <div class="gift-grid">
+          <button class="gift-tile" onclick="go('wrapped')">2<small>Wrapped</small></button>
+          <button class="gift-tile" onclick="go('highlights')">0<small>Foto Kita</small></button>
+          <button class="gift-tile" onclick="go('bucket')">2<small>Harapan</small></button>
+          <button class="gift-tile" onclick="go('letter')">7<small>Surat & Lagu</small></button>
+        </div>
+        <button class="btn btn-ghost" onclick="go('intro')">Kembali ke Awal</button>
+      </div>
+
+      <!-- 3. WRAPPED -->
+      <div class="screen" id="screen-wrapped">
+        <div class="script-title">Wrapped</div>
+        <p class="subtitle">ringkasan kecil kita</p>
+        <div class="wrapped-grid" id="wrapped-grid"></div>
+        <button class="btn" onclick="go('gifts')">Kembali ke Gifts</button>
+      </div>
+
+      <!-- 4. HIGHLIGHTS FOTO -->
+      <div class="screen" id="screen-highlights">
+        <div class="script-title">Highlights</div>
+        <p class="subtitle">foto favorit kita</p>
+        <div class="photo-frame">
+          <div class="photo-stage">
+            <img id="photo-img" src="" alt="Foto kenangan" />
+            <button class="nav-arrow prev" onclick="changePhoto(-1)">‹</button>
+            <button class="nav-arrow next" onclick="changePhoto(1)">›</button>
+          </div>
+          <div class="photo-caption" id="photo-caption"></div>
+        </div>
+        <div class="dots" id="dots"></div>
+        <button class="btn" onclick="go('gifts')">Kembali ke Gifts</button>
+      </div>
+
+      <!-- 5. HARAPAN / BUCKET LIST -->
+      <div class="screen" id="screen-bucket">
+        <div class="script-title">Harapan Kita</div>
+        <p class="subtitle">hal-hal yang pengen kita wujudkan</p>
+        <div class="bucket-list" id="bucket-list"></div>
+        <button class="btn" onclick="go('gifts')">Kembali ke Gifts</button>
+      </div>
+
+      <!-- 6. SURAT + 1 LAGU -->
+      <div class="screen" id="screen-letter">
+        <div class="script-title">Buat Kamu</div>
+        <p class="subtitle">putar lagunya sambil baca ya</p>
+
+        <div class="player">
+          <button class="play-btn" id="play-btn" onclick="toggleAudio()">▶</button>
+          <div style="flex:1; min-width:0;">
+            <div class="song-title" id="song-title"></div>
+            <div class="song-artist" id="song-artist"></div>
+            <div class="progress-wrap">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
+        </div>
+
+        <audio id="audio" src="song.mp3" preload="metadata"></audio>
+        <p class="letter-text" id="final-letter"></p>
+        <button class="btn" onclick="go('gifts')">Kembali ke Gifts</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // === EDIT BAGIAN INI SESUAI KEINGINAN KAMU ===
+    const CONFIG = {
+      introLetter:
+        "Sebelum kamu buka semuanya, aku cuma mau ngingetin betapa berartinya kamu buat aku.\n\nAku bikin halaman kecil ini pakai teks, foto kita, dan satu lagu yang selalu bikin aku keingat kamu.",
+
+      wrapped: [
+        { label: "Bersama Sejak", value: "2024" },
+        { label: "Momen Favorit", value: "Jalan sore & ngopi" },
+        { label: "Kata Tahun Ini", value: "Pulang" },
+        { label: "Comfort Place", value: "Di samping kamu" }
+      ],
+
+      photos: [
+        { src: "photos/photo1.jpg", caption: "Foto pertama favoritku bareng kamu." },
+        { src: "photos/photo2.jpg", caption: "Hari yang sederhana tapi berkesan banget." },
+        { src: "photos/photo3.jpg", caption: "Semoga makin banyak foto kayak gini." }
+      ],
+
+      wishes: [
+        "Selalu sehat dan dikabulin pelan-pelan mimpinya",
+        "Cobain tempat makan baru bareng",
+        "Trip singkat akhir pekan",
+        "Tetap saling dukung di hari berat maupun senang"
+      ],
+
+      song: {
+        title: "Judul Lagu Kamu",
+        artist: "Nama Penyanyi"
+      },
+
+      finalLetter:
+        "Happy New Year, sayang.\n\nHarapanku di tahun ini simpel: semoga kamu selalu dikelilingi hal-hal baik, nggak gampang nyerah sama capekmu sendiri, dan kita tetap bisa tumbuh bareng.\n\nMakasih udah jadi rumah.\n\n— Dari aku"
+    };
+    // ===========================================
+
+    document.getElementById("intro-letter").textContent = CONFIG.introLetter;
+    document.getElementById("final-letter").textContent = CONFIG.finalLetter;
+    document.getElementById("song-title").textContent = CONFIG.song.title;
+    document.getElementById("song-artist").textContent = CONFIG.song.artist;
+
+    const wrappedGrid = document.getElementById("wrapped-grid");
+    CONFIG.wrapped.forEach(item => {
+      wrappedGrid.innerHTML += `
+        <div class="stat-card">
+          <div class="stat-label">${item.label}</div>
+          <div class="stat-val">${item.value}</div>
+        </div>`;
+    });
+
+    const bucketList = document.getElementById("bucket-list");
+    CONFIG.wishes.forEach(wish => {
+      bucketList.innerHTML += `
+        <div class="bucket-item">
+          <span>${wish}</span>
+          <span>♡</span>
+        </div>`;
+    });
+
+    let photoIdx = 0;
+    const photoImg = document.getElementById("photo-img");
+    const photoCaption = document.getElementById("photo-caption");
+    const dotsEl = document.getElementById("dots");
+
+    function renderPhoto() {
+      const p = CONFIG.photos[photoIdx];
+      photoImg.src = p.src;
+      photoCaption.textContent = p.caption;
+      dotsEl.innerHTML = CONFIG.photos
+        .map((_, i) => `<span class="dot ${i === photoIdx ? "active" : ""}"></span>`)
+        .join("");
+    }
+    function changePhoto(dir) {
+      photoIdx = (photoIdx + dir + CONFIG.photos.length) % CONFIG.photos.length;
+      renderPhoto();
+    }
+    renderPhoto();
+
+    function go(name) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById("screen-" + name).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    const audio = document.getElementById("audio");
+    const playBtn = document.getElementById("play-btn");
+    const progressBar = document.getElementById("progress-bar");
+
+    function toggleAudio() {
+      if (audio.paused) {
+        audio.play();
+        playBtn.textContent = "❚❚";
+      } else {
+        audio.pause();
+        playBtn.textContent = "▶";
+      }
+    }
+    audio.addEventListener("timeupdate", () => {
+      if (audio.duration) {
+        progressBar.style.width = (audio.currentTime / audio.duration) * 100 + "%";
+      }
+    });
+    audio.addEventListener("ended", () => {
+      playBtn.textContent = "▶";
+      progressBar.style.width = "0%";
+    });
+  </script>
+</body>
+</html>
