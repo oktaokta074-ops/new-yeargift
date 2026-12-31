@@ -20,8 +20,6 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html, body { height: 100%; }
-
     body {
       min-height: 100dvh;
       background: radial-gradient(circle at top, #6b1a1e 0%, var(--bg-maroon) 55%, var(--bg-maroon-dark) 100%);
@@ -30,8 +28,9 @@
       text-transform: lowercase;
       display: flex;
       justify-content: center;
-      padding: 10px 10px 0;
-      overflow-x: hidden;
+      padding: 10px 10px 36px;
+      overflow-x: clip;
+      -webkit-overflow-scrolling: touch;
     }
 
     .bokeh {
@@ -51,7 +50,7 @@
       z-index: 1;
       width: 100%;
       max-width: 440px;
-      min-height: calc(100dvh - 10px);
+      min-height: calc(100dvh - 20px);
       display: flex;
       flex-direction: column;
     }
@@ -70,9 +69,9 @@
 
     .receipt {
       flex: 1 1 auto;
-      min-height: calc(100dvh - 18px);
+      min-height: calc(100dvh - 28px);
       background: var(--paper);
-      padding: 28px 22px 28px;
+      padding: 28px 22px 44px;
       position: relative;
       display: flex;
       flex-direction: column;
@@ -261,8 +260,53 @@
     .play-btn { width: 46px; height: 46px; border-radius: 50%; border: none; background: var(--paper); color: var(--tile); font-size: 18px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
     .song-title { font-size: 14px; font-weight: 700; }
     .song-artist { font-size: 12px; opacity: 0.85; }
-    .progress-wrap { margin-top: 8px; height: 5px; background: rgba(252,227,207,0.25); border-radius: 999px; overflow: hidden; }
-    .progress-bar { height: 100%; width: 0%; background: var(--paper); }
+
+    .seek-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .time-txt {
+      font-size: 11px;
+      opacity: 0.85;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+    input[type="range"].seek-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(
+        to right,
+        var(--paper) 0%,
+        var(--paper) var(--pct, 0%),
+        rgba(252,227,207,0.25) var(--pct, 0%),
+        rgba(252,227,207,0.25) 100%
+      );
+      outline: none;
+      touch-action: none;
+    }
+    input[type="range"].seek-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--paper);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.45);
+      cursor: pointer;
+    }
+    input[type="range"].seek-slider::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border: none;
+      border-radius: 50%;
+      background: var(--paper);
+      cursor: pointer;
+    }
 
     .badge-star { display: grid; place-items: center; width: 34px; height: 34px; margin: 4px auto 0; border-radius: 50%; background: var(--tile); color: var(--paper); font-size: 14px; }
   </style>
@@ -276,7 +320,7 @@
     <section class="receipt">
       <div class="screen active" id="screen-intro">
         <div class="intro-stack">
-          <div class="script-title">happy new year,<br>my love!</div>
+          <div class="script-title">happy new year,<br>sayangku!</div>
           <p class="subtitle" style="margin-bottom:0;">catatan kecil buat kamu</p>
 
           <div class="receipt-meta">
@@ -289,7 +333,7 @@
           <div class="mini-strip">
             <div class="mini-chip">foto kita</div>
             <div class="mini-chip">harapan</div>
-            <div class="mini-chip">1 lagu</div>
+            <div class="mini-chip">a song</div>
           </div>
 
           <button class="btn" onclick="go('gifts')">buka kejutan 2027</button>
@@ -318,7 +362,7 @@
 
       <div class="screen" id="screen-highlights">
         <div class="script-title">highlights</div>
-        <p class="subtitle">foto favoritku sama kamu</p>
+        <p class="subtitle">foto favorit kita</p>
         <div class="photo-frame">
           <div class="photo-stage">
             <img id="photo-img" src="" alt="foto kenangan" />
@@ -346,12 +390,16 @@
           <div style="flex:1; min-width:0;">
             <div class="song-title" id="song-title"></div>
             <div class="song-artist" id="song-artist"></div>
-            <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+            <div class="seek-row">
+              <span class="time-txt" id="cur-time">0:00</span>
+              <input type="range" class="seek-slider" id="seek-slider" min="0" max="100" value="0" step="0.1" aria-label="geser waktu lagu" />
+              <span class="time-txt" id="dur-time">0:00</span>
+            </div>
           </div>
         </div>
         <audio id="audio" src="song.mp3" preload="metadata"></audio>
         <p class="letter-text" id="final-letter"></p>
-        <button class="btn" style="margin-top:18px;" onclick="go('gifts')">kembali ke gifts</button>
+        <button class="btn" style="margin-top:20px;" onclick="go('gifts')">kembali ke gifts</button>
       </div>
     </section>
   </main>
@@ -367,9 +415,9 @@
         { label: "comfort place", value: "depan tv, dirumahmu" }
       ],
       photos: [
-        { src: "photo1.heic", caption: "menonton sunset yeyeyeyyey" },
-        { src: "photo2.heic", caption: "aku sukaa banget liat sayang disini, gemas." },
-        { src: "photo3.jpg", caption: "semoga kedepannya semakin banyak foto favorit kita yaa xixixi" }
+        { src: "photo1.heic", caption: "yeyeyeyey melihat sunset" },
+        { src: "photo2.heic", caption: "kamu gemass banget disini sayang" },
+        { src: "photo3.jpg", caption: "semoga makin banyak foto fav ya kedepannya." }
       ],
       wishes: [
         "mencari tempat makan hidden gem",
@@ -420,21 +468,73 @@
     function go(name) {
       document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
       document.getElementById("screen-" + name).classList.add("active");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
 
     const audio = document.getElementById("audio");
     const playBtn = document.getElementById("play-btn");
-    const progressBar = document.getElementById("progress-bar");
+    const seekSlider = document.getElementById("seek-slider");
+    const curTimeEl = document.getElementById("cur-time");
+    const durTimeEl = document.getElementById("dur-time");
+    let isSeeking = false;
+
+    function fmtTime(sec) {
+      if (!isFinite(sec) || sec < 0) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${String(s).padStart(2, "0")}`;
+    }
+
+    function setSliderPct(pct) {
+      seekSlider.style.setProperty("--pct", `${Math.max(0, Math.min(100, pct))}%`);
+    }
 
     function toggleAudio() {
       if (audio.paused) { audio.play(); playBtn.textContent = "❚❚"; }
       else { audio.pause(); playBtn.textContent = "▶"; }
     }
-    audio.addEventListener("timeupdate", () => {
-      if (audio.duration) progressBar.style.width = (audio.currentTime / audio.duration) * 100 + "%";
+
+    audio.addEventListener("loadedmetadata", () => {
+      if (isFinite(audio.duration)) {
+        seekSlider.max = audio.duration;
+        durTimeEl.textContent = fmtTime(audio.duration);
+      }
     });
-    audio.addEventListener("ended", () => { playBtn.textContent = "▶"; progressBar.style.width = "0%"; });
+
+    audio.addEventListener("timeupdate", () => {
+      if (!isSeeking && isFinite(audio.duration) && audio.duration > 0) {
+        seekSlider.value = audio.currentTime;
+        curTimeEl.textContent = fmtTime(audio.currentTime);
+        setSliderPct((audio.currentTime / audio.duration) * 100);
+      }
+    });
+
+    seekSlider.addEventListener("input", () => {
+      isSeeking = true;
+      const val = Number(seekSlider.value);
+      curTimeEl.textContent = fmtTime(val);
+      const maxVal = Number(seekSlider.max) || 100;
+      setSliderPct((val / maxVal) * 100);
+    });
+
+    function commitSeek() {
+      if (!isSeeking) return;
+      const val = Number(seekSlider.value);
+      if (isFinite(audio.duration) && audio.duration > 0) {
+        audio.currentTime = Math.min(audio.duration, Math.max(0, val));
+      }
+      isSeeking = false;
+    }
+
+    seekSlider.addEventListener("change", commitSeek);
+    seekSlider.addEventListener("pointerup", commitSeek);
+
+    audio.addEventListener("ended", () => {
+      playBtn.textContent = "▶";
+      seekSlider.value = 0;
+      curTimeEl.textContent = "0:00";
+      setSliderPct(0);
+    });
   </script>
 </body>
 </html>
